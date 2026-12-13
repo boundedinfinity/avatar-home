@@ -1,6 +1,6 @@
 # Skills the user drives
 
-Fifteen of the skills in `.agents/skills/` set `disable-model-invocation: true`: the agent will not reach for them on its own, so you have to ask for one by name. This page says when each is the right one, in the order they appear on the main flow. The rest of the skills are model-invoked and get pulled in by these.
+Fifteen of the skills in `.agents/skills/` set `disable-model-invocation: true`: the agent will not reach for them on its own, so you have to ask for one by name. This page says when each is the right one, in the order they appear on the main flow. The rest of the skills are model-invoked: most get pulled in by these flows, and the few worth asking for by name yourself are in the last section.
 
 Ask `ask-matt` if you don't know which fits: it reads this set and routes.
 
@@ -44,5 +44,9 @@ Ask `ask-matt` if you don't know which fits: it reads this set and routes.
 `ask-matt` mentions two skills this repo does not have: `handoff` (carry work to a fresh session or another harness) and `pr` (shape a pull request body). Check `.agents/skills/` before following a route that names one.
 
 ## Model-invoked, but yours to drive
+
+| Skill | Use it when | It leaves behind |
+| --- | --- | --- |
+| `wizard` | The next step can only be done by a human: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar dashboard, a one-off migration or cutover. Ask for it when you know that's coming; otherwise the agent offers it the moment it hits a wall only you can pass. | A bash wizard under `scripts/` with stage-by-stage prompts, confirmation gates, hidden secret entry, and writes into `.env` and `gh secret`, deleted when the job's done |
 
 My own `canonical-*` skills don't set the flag, so the agent can reach for them, but in practice you drive them by asking: "write a canonical entity for X", "rebuild the label package". `canonical-entity`, `canonical-primitive`, `canonical-struct` and `canonical-union` interview you in rounds and write the document; `canonical-entities-docs` carries that repo's conventions; `canonical-go` and `canonical-go-implementation` cover the Go side.
