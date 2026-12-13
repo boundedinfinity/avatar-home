@@ -52,6 +52,10 @@ The five canonical triage roles map one-to-one to label names. See `docs/agents/
 
 The domain model and glossary live in canonical-entities, not here. See `docs/agents/domain.md`.
 
+### Delegation
+
+When a skill says to spawn a subagent for a ticket, run it as a Herdr-hosted `hermes` agent following the `herdr-delegation` skill, not `delegate_task`, so the run is visible in its own pane and can ask questions. `delegate_task` stays for quick work nobody needs to watch.
+
 ## Docs in this repo
 
 Management documents, not the model. The model stays in canonical-entities.
