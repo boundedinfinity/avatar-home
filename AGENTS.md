@@ -52,6 +52,15 @@ The five canonical triage roles map one-to-one to label names. See `docs/agents/
 
 The domain model and glossary live in canonical-entities, not here. See `docs/agents/domain.md`.
 
+## Docs in this repo
+
+Management documents, not the model. The model stays in canonical-entities.
+
+- `docs/adr/`: decisions about how this setup works — where skills live, how the commit rule is enforced, where issues go. Read before changing any of it.
+- `docs/skills.md`: the 15 skills you invoke by name and when each fits.
+- `docs/coding-standards.md`: an index pointing at each repo's own standards.
+- `docs/agents/`: the tracker, triage-label and domain-doc conventions the engineering skills read.
+
 ## Git
 
 - Commit messages are short and lowercase and list what changed by folder, e.g. `add measurement/angle, measurement/area`.
