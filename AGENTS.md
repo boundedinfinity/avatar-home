@@ -1,6 +1,6 @@
 # avatar-home
 
-My Home Repo: shared skills, rules that apply to all my repos, and pointers to those repos. Run the agent from here and work in a repo by its path.
+My Home Repo: shared skills, rules that apply to all my repos, and pointers to those repos. Run the agent from here and work in a repo by its path. Clone it from git@github.com:boundedinfinity/avatar-home.git to ~/Projects/avatar-home if missing.
 
 ## How the repos fit together
 
