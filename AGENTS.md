@@ -54,7 +54,7 @@ The domain model and glossary live in canonical-entities, not here. See `docs/ag
 
 ### Delegation
 
-When a skill says to spawn a subagent for a ticket, run it as a Herdr-hosted `hermes` agent following the `herdr-delegation` skill, not `delegate_task`, so the run is visible in its own pane and can ask questions. `delegate_task` stays for quick work nobody needs to watch.
+When a skill says to spawn a subagent for a ticket, run it as a Herdr-hosted `hermes` agent following the `herdr-delegation` skill, not `delegate_task`, so the run sits in a pane in its own delegation tab and can ask questions. `delegate_task` stays for quick work nobody needs to watch.
 
 ## Docs in this repo
 
