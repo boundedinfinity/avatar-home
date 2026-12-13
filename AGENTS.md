@@ -18,6 +18,7 @@ A change that crosses this chain starts from the model, and the spec is amended 
 - Skills live in `.agents/skills/<name>/`, with relative symlinks from `.claude/skills/<name>` and `.hermes/skills/<name>`. Edit only the folder under `.agents/`. A new skill needs the folder and both symlinks.
 - My own skills: `canonical-entity`, `canonical-primitive`, `canonical-struct`, `canonical-union` (interviews that write canonical-entities docs), `canonical-entities-docs` (that repo's conventions), `canonical-go` and `canonical-go-implementation` (the Go side).
 - Installed skills come from `mattpocock/skills`, pinned in `skills-lock.json`, which the installer generates, so don't hand-edit it. `bootstrap.md` records how this repo is bootstrapped. Pick a flow with `ask-matt`.
+- `docs/skills.md` lists the 15 skills you invoke by name and when each one fits.
 - The installer defaults to copying into `.claude/skills/`, which is wrong here: move each new folder to `.agents/skills/` and symlink it back into `.claude/skills/` and `.hermes/skills/`.
 - `wizard/template.sh`: never edit the library section above the `STAGES` marker.
 
