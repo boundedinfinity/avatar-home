@@ -38,6 +38,20 @@ Never work directly on a child repo's master; branch or worktree first. SolidCra
 
 Issues live in the tracker of the repo they're about. Cross-repo design, research tasks and overall planning live in this Home Repo.
 
+## Agent skills
+
+### Issue tracker
+
+Cross-repo work, research and planning go in this repo's GitHub Issues; single-repo issues go in that repo's tracker. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map one-to-one to label names. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+The domain model and glossary live in canonical-entities, not here. See `docs/agents/domain.md`.
+
 ## Git
 
 - Commit messages are short and lowercase and list what changed by folder, e.g. `add measurement/angle, measurement/area`.
