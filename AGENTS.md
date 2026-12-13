@@ -2,13 +2,40 @@
 
 My Home Repo: shared skills, rules that apply to all my repos, and pointers to those repos. Run the agent from here and work in a repo by its path.
 
+## How the repos fit together
+
+The canonical data model is the root of everything. Write it once in `canonical-entities`, implement it in `canonical-go`, then build programs on that.
+
+- **canonical-entities**: the domain model. Language-neutral Markdown specs, and the source of truth for every model. Entities, values and unions are defined here and nowhere else.
+- **canonical-go**: the Go implementation of that model. Never invents model rules; when a spec changes, the code follows.
+- **avatar**: the end program, built on canonical-go. Its own specs live in `design/specs/`.
+- **go-commoner**: general-purpose Go helpers shared by canonical-go and avatar. Check it before writing a new helper.
+
+A change that crosses this chain starts from the model, and the spec is amended before the code that implements it.
+
 ## Skills
 
 - Skills live in `.agents/skills/<name>/`, with relative symlinks from `.claude/skills/<name>` and `.hermes/skills/<name>`. Edit only the folder under `.agents/`. A new skill needs the folder and both symlinks.
 - My own skills: `canonical-entity`, `canonical-primitive`, `canonical-struct`, `canonical-union` (interviews that write canonical-entities docs), `canonical-entities-docs` (that repo's conventions), `canonical-go` and `canonical-go-implementation` (the Go side).
-- Installed skills come from `mattpocock/skills`. They're pinned in `skills-lock.json`, which the installer generates, so don't hand-edit it. `bootstrap.md` lists the install commands. Pick a flow with `ask-matt`.
-- Some installed skills reference skills that aren't installed (`to-tickets`, `implement`, `triage`, `handoff`). Check `.agents/skills/` before invoking one.
+- Installed skills come from `mattpocock/skills`, pinned in `skills-lock.json`, which the installer generates, so don't hand-edit it. `bootstrap.md` records how this repo is bootstrapped. Pick a flow with `ask-matt`.
+- The installer defaults to copying into `.claude/skills/`, which is wrong here: move each new folder to `.agents/skills/` and symlink it back into `.claude/skills/` and `.hermes/skills/`.
 - `wizard/template.sh`: never edit the library section above the `STAGES` marker.
+
+## Coding standards
+
+Each repo's AGENTS.md holds the standards for its own code, and they win over anything here. `docs/coding-standards.md` is the index: which file to read for each repo and what is shared across all of them.
+
+## Worktrees
+
+Each repo is cloned once. Feature work gets its own worktree, so several agents can work in one repo at the same time:
+
+    ~/.herdr/worktrees/<repo>/worktree-<name>
+
+Never work directly on a child repo's master; branch or worktree first. SolidCraft is the exception, with its own in-repo `.worktrees/` convention described in its AGENTS.md.
+
+## Issues
+
+Issues live in the tracker of the repo they're about. Cross-repo design, research tasks and overall planning live in this Home Repo.
 
 ## Git
 
@@ -22,5 +49,5 @@ Clone missing repos beside this one, in `~/Projects`.
 
 - canonical-entities (language-neutral Markdown specs of the canonical data model; the source of truth): ~/Projects/canonical-entities. Clone from git@github.com:boundedinfinity/canonical-entity.git if missing. Read its AGENTS.md first, and write docs with the canonical-* skills.
 - canonical-go (Go implementation of the canonical-entities models: model, database, repository): ~/Projects/canonical-go. Clone from git@github.com:boundedinfinity/canonical-go.git if missing. Read its AGENTS.md and docs/adr first.
-- avatar (personal management system in Go and NATS, restarted from scratch): ~/Projects/avatar. Clone from git@github.com:boundedinfinity/avatar.git if missing. Read its AGENTS.md first. It builds against sibling checkouts of canonical-go and go-commoner.
+- avatar (personal management system in Go and NATS, restarted from scratch; the end program): ~/Projects/avatar. Clone from git@github.com:boundedinfinity/avatar.git if missing. Read its AGENTS.md first. It builds against sibling checkouts of canonical-go and go-commoner.
 - go-commoner (general-purpose Go helpers): ~/Projects/go-commoner. Clone from git@github.com:boundedinfinity/go-commoner.git if missing. Read its AGENTS.md first, and check it for an existing helper before writing a new one.

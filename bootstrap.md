@@ -1,22 +1,30 @@
-npx skills@latest add mattpocock/skills --skill=grill-with-docs --skill=grilling --skill=domain-modeling
-npx skills@latest add mattpocock/skills --skill=to-spec
-npx skills@latest add mattpocock/skills --skill=to-tickets
-npx skills@latest add mattpocock/skills --skill=implement --skill=tdd --skill=code-review
-npx skills@latest add mattpocock/skills --skill=code-review
-npx skills@latest add mattpocock/skills --skill=retro --skill=writing-for-agents
-npx skills@latest add mattpocock/skills --skill=wayfinder --skill=research --skill=prototype --skill=grilling --skill=domain-modeling
-npx skills@latest add mattpocock/skills --skill=prototype
-npx skills@latest add mattpocock/skills --skill=research
-npx skills@latest add mattpocock/skills --skill=improve-codebase-architecture --skill=codebase-design --skill=grilling --skill=domain-modeling
-npx skills@latest add mattpocock/skills --skill=diagnosing-bugs
-npx skills@latest add mattpocock/skills --skill=triage --skill=grilling --skill=domain-modeling
-npx skills@latest add mattpocock/skills --skill=wizard
-npx skills@latest add mattpocock/skills --skill=implement-spec --skill=tdd --skill=code-review
-npx skills@latest add mattpocock/skills --skill=to-questionnaire
-npx skills@latest add mattpocock/skills --skill=teach
-npx skills@latest add mattpocock/skills --skill=wait-what
-npx skills@latest add mattpocock/skills --skill=writing-for-agents
+# Bootstrap
 
-hermes trust skills
+How this Home Repo was set up. I'm using the [Home Repo](https://www.aihero.dev/the-home-repo-pattern) system.
 
-https://www.aihero.dev/the-home-repo-pattern
+## Skills
+
+Installed from `mattpocock/skills` at the commit recorded in `skills-lock.json`:
+
+    cd ~/Projects/avatar-home
+    npx skills@latest add mattpocock/skills --skill=ask-matt --skill=grilling --skill=grill-with-docs \
+      --skill=grill-me --skill=domain-modeling --skill=to-spec --skill=to-tickets \
+      --skill=implement --skill=implement-spec --skill=tdd --skill=code-review \
+      --skill=prototype --skill=research --skill=retro --skill=wayfinder --skill=triage \
+      --skill=diagnosing-bugs --skill=improve-codebase-architecture --skill=codebase-design \
+      --skill=to-questionnaire --skill=teach --skill=wait-what --skill=writing-for-agents \
+      --skill=setup-matt-pocock-skills
+
+The installer copies into `.claude/skills/`. Move each new folder to `.agents/skills/<name>/` and symlink it back into `.claude/skills/` and `.hermes/skills/`; that is the layout this repo keeps.
+
+## Harness
+
+    hermes skills trust ~/Projects/avatar-home
+
+Hermes loads `<repo>/.agents/skills` and `<repo>/.hermes/skills` once the repo is trusted. `CLAUDE.md` is a one-line pointer to `AGENTS.md` for Claude Code.
+
+## Git hook
+
+    git config core.hooksPath ~/Projects/avatar-home/hooks
+
+Run that in every repo this Home Repo points at. It is local config, so it is not committed and does not travel with a clone.
