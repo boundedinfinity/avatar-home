@@ -47,6 +47,7 @@ Ask `ask-matt` if you don't know which fits: it reads this set and routes.
 
 | Skill | Use it when | It leaves behind |
 | --- | --- | --- |
+| `wayfinder-next` | A wayfinder map is charted and its next decision should start without you switching sessions. Picks the next frontier ticket, claims it, and starts it in a Herdr pane agent, which can ask you questions in its own pane. | A claimed ticket, a running pane agent, and a recorded resolution when it finishes |
 | `wizard` | The next step can only be done by a human: provisioning infrastructure, setting up credentials or CI secrets, clicking through an unfamiliar dashboard, a one-off migration or cutover. Ask for it when you know that's coming; otherwise the agent offers it the moment it hits a wall only you can pass. | A bash wizard under `scripts/` with stage-by-stage prompts, confirmation gates, hidden secret entry, and writes into `.env` and `gh secret`, deleted when the job's done |
 
 My own `canonical-*` skills don't set the flag, so the agent can reach for them, but in practice you drive them by asking: "write a canonical entity for X", "rebuild the label package". `canonical-entity`, `canonical-primitive`, `canonical-struct` and `canonical-union` interview you in rounds and write the document; `canonical-entities-docs` carries that repo's conventions; `canonical-go` and `canonical-go-implementation` cover the Go side.
