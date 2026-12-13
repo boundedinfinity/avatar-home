@@ -1,0 +1,52 @@
+#!/bin/sh
+# Shared commit-msg hook from the Home Repo (~/Projects/avatar-home/hooks).
+# Enable in a repo with: git config core.hooksPath ~/Projects/avatar-home/hooks
+#
+# Enforces the commit rules in AGENTS.md "## Git":
+#   - the subject line is lowercase
+#   - no LLM or AI information: no Co-Authored-By trailers, model names,
+#     or "generated with" lines
+
+msg_file="$1"
+
+# Drop comment lines git adds to the editor template, and any trailing diff
+# from `git commit -v`.
+body=$(sed -e '/^# ------------------------ >8 ------------------------$/,$d' -e '/^#/d' "$msg_file")
+subject=$(printf '%s\n' "$body" | sed -n '/[^[:space:]]/{p;q;}')
+
+fail() {
+    echo "commit-msg: $1" >&2
+    echo "commit-msg: see the \"## Git\" section of AGENTS.md (bypass with --no-verify)" >&2
+    exit 1
+}
+
+case "$subject" in
+    "Merge "* | "Revert \""*) ;; # git's own default messages
+    *)
+        if printf '%s\n' "$subject" | grep -q '[A-Z]'; then
+            fail "subject must be lowercase: $subject"
+        fi
+        ;;
+esac
+
+if printf '%s\n' "$body" | grep -qi '^co-authored-by:'; then
+    fail "remove the Co-Authored-By trailer"
+fi
+
+if printf '%s\n' "$body" | grep -qiE 'generated (with|by)'; then
+    fail "remove the \"generated with\" line"
+fi
+
+# Folder and file names such as .claude/skills or CLAUDE.md are allowed:
+# drop tokens with a slash or a file extension before looking for names.
+words=$(printf '%s\n' "$body" | sed -E -e 's#[^[:space:],]*/[^[:space:],]*##g' -e 's#[^[:space:],]*\.(md|json|ya?ml|toml|go|py|sh|txt)\b##gI')
+
+if printf '%s\n' "$words" | grep -qiE '\b(claude|anthropic|openai|chatgpt|gpt-?[0-9]|gemini|opus|sonnet|haiku|llama|mistral|copilot)\b'; then
+    fail "remove the model or vendor name"
+fi
+
+if printf '%s\n' "$body" | grep -qE '\b(AI|LLM)\b'; then
+    fail "remove the AI or LLM reference"
+fi
+
+exit 0
