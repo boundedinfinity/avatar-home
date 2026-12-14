@@ -9,7 +9,7 @@ The canonical data model is the root of everything. Write it once in `canonical-
 - **canonical-model**: the domain model. Language-neutral Markdown specs, and the source of truth for every model. Entities, values and unions are defined here and nowhere else.
 - **canonical-go**: the Go implementation of that model. Never invents model rules; when a spec changes, the code follows.
 - **avatar**: the end program, built on canonical-go. Its own specs live in `design/specs/`.
-- **go-commoner**: general-purpose Go helpers shared by canonical-go and avatar. Check it before writing a new helper.
+- **go-commoner**: general-purpose Go helpers shared by canonical-go and avatar. Both take it from its published tag, never from a sibling path; it tags every push and bumps its patch level per change, so a consumer that needs a new helper waits for the tag and then bumps its `require`. Check it before writing a new helper.
 
 A change that crosses this chain starts from the model, and the spec is amended before the code that implements it.
 
