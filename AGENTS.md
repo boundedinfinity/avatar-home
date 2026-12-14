@@ -58,9 +58,9 @@ When a skill says to spawn a subagent for a ticket, run it as a Herdr-hosted `he
 
 ## Docs in this repo
 
-Management documents, not the model. The model stays in canonical-model.
+Management documents, not the model. The model stays in canonical-model. And no implementation: no application code, no module file, no build output — the test and the reasoning are in [ADR 0005](adr/0005-the-home-repo-holds-no-implementation.md).
 
-- `docs/adr/`: decisions about how this setup works — where skills live, how the commit rule is enforced, where issues go. Read before changing any of it.
+- `docs/adr/`: decisions about how this setup works — where skills live, how the commit rule is enforced, where issues go, why no code lives here. Read before changing any of it.
 - `docs/skills.md`: the 15 skills you invoke by name and when each fits.
 - `docs/coding-standards.md`: an index pointing at each repo's own standards.
 - `docs/agents/`: the tracker, triage-label and domain-doc conventions the engineering skills read.
