@@ -6,7 +6,7 @@ description: Use when rebuilding canonical-go models from specs.
 # Canonical Go implementation
 
 `github.com/boundedinfinity/canonical-go` implements the models specified in
-`../canonical-entities/docs/`. Use this when a spec changes, when a package still
+`../canonical-model/docs/`. Use this when a spec changes, when a package still
 names the deleted `domain-model/` tree as its source, or when a spec subtree is
 being rebuilt end to end.
 
@@ -14,9 +14,9 @@ being rebuilt end to end.
 
 - **Copy data into the package.** Every JSON data file a spec links is copied
   into the Go package directory, committed, and embedded with `go:embed`.
-- **No links back to the entities repo.** No `//go:generate cp ...canonical-entities...`
-  and no test that reads `../../…/canonical-entities/...`. A plain doc comment
-  naming the source spec (`// Source of truth: canonical-entities/docs/...`) is
+- **No links back to the entities repo.** No `//go:generate cp ...canonical-model...`
+  and no test that reads `../../…/canonical-model/...`. A plain doc comment
+  naming the source spec (`// Source of truth: canonical-model/docs/...`) is
   allowed and expected.
 - Delete stale model files, data loaders, and tests the current spec no longer
   describes rather than leaving them behind.
@@ -28,7 +28,7 @@ being rebuilt end to end.
   `Repository.Measurement().Time().CategorizedDate()`. A directory named after a
   model proxies that model and also exposes a self accessor; flat per-model
   accessors (`Repository.ISO639()`) are removed, never reintroduced as aliases.
-- Never edit the `canonical-entities` repo or this repo's `AGENTS.md` from here.
+- Never edit the `canonical-model` repo or this repo's `AGENTS.md` from here.
 
 ## Ground first
 
@@ -62,7 +62,7 @@ Two independent checks, both cheap:
   `scripts/audit-spec-coverage.py` prints stale / missing / current lists and the
   Go files with no matching spec; run it before planning a sweep.
 - **Cross-check by declared source.** Extract every
-  `Source of truth: canonical-entities/docs/<path>.md` comment from the Go tree and
+  `Source of truth: canonical-model/docs/<path>.md` comment from the Go tree and
   diff that set against the docs tree. It catches naming variants a path join
   misses (`label_group.md` ↔ `label-group.go`) and confirms which docs were never
   implemented, in one short script.
@@ -81,7 +81,7 @@ that a parallel session finished minutes ago. Before writing anything:
   is already implemented; verify instead of rewriting (rewriting duplicates work
   and fights the other session).
 - Map specs to code by declared source: `grep -rn 'Source of truth' lang/go/canonical/<subtree>`
-  and diff that set against `find ../canonical-entities/docs/<subtree> -name '*.md'`.
+  and diff that set against `find ../canonical-model/docs/<subtree> -name '*.md'`.
 - `cmp` every embedded JSON against its `docs/` original; the copy must be
   byte-identical (no `go:embed` of the entities repo, no `go:generate`).
 - Run `go build ./lang/...`, `go vet ./lang/...`, `gofmt -l lang`, and
@@ -200,7 +200,7 @@ File order: `var` block (validators, errors), type, methods, constructors.
 - **Before deleting a JSON that looks stale, grep for its embed.** A model may be a
   rebuild (`historical-age`) while still using the old file name (`age.json`)
   through `//go:embed`. Delete only data no loader references; if you delete one by
-  accident, copy the file back from `canonical-entities/docs/...`.
+  accident, copy the file back from `canonical-model/docs/...`.
 - **Ranges with no end are invalid.** A `DateRange`/`DateTimeRange` needs at least
   one bound; `Some(None, None)` panics in `MustNew*` — give tests a start or end.
 - Build intentionally invalid values in tests with struct literals: `MustNew*`
@@ -276,6 +276,6 @@ the id migration); separate those from regressions and say which are pre-existin
 
 Worked dependency map and contracts: `references/person-closure.md`.
 Re-runnable drift audit: `scripts/audit-spec-coverage.py` (run it from inside
-the canonical-go checkout; it finds the sibling `../canonical-entities/docs`
+the canonical-go checkout; it finds the sibling `../canonical-model/docs`
 and defaults `--go` to `lang/go/canonical`).
 Cloning a sibling quantity/unit package: `references/unit-package-cloning.md`.

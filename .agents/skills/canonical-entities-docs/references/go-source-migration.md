@@ -1,4 +1,4 @@
-# Go sources in canonical-entities migrations
+# Go sources in canonical-model migrations
 
 Sessions have been handed Go paths under `canonical-go/z_idiomatic/` (and `canonical-go-old-idiomatic/`) rather than markdown documents. What worked.
 

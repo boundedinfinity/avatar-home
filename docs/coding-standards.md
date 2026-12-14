@@ -6,7 +6,7 @@ An index, not a rulebook. Every standard lives in the repo it governs, next to t
 
 | Repo | Read | Covers |
 | --- | --- | --- |
-| canonical-entities | `AGENTS.md` (Document conventions, Formatting, Git) | document sections and field shape, links, glossary wording, validation phrasing |
+| canonical-model | `AGENTS.md` (Document conventions, Formatting, Git) | document sections and field shape, links, glossary wording, validation phrasing |
 | canonical-go | `AGENTS.md` (Style, Commands), `docs/adr/0001`–`0007` | `this` receivers, package layout, repository accessors, SQL generation |
 | avatar | `AGENTS.md` (Code style, Go, Layout), `design/specs/go.md`, `design/specs/layout.md` | identifier naming from spec names, unset values, logging, file grouping, where code goes |
 | go-commoner | `Justfile`, `staticcheck.conf` | helper package conventions; there is no other standards doc |
@@ -19,7 +19,7 @@ These hold in canonical-go, go-commoner and avatar, and are enforced by tooling 
 
 - `gofmt` for every `.go` file; `go vet ./...` before a commit.
 - `staticcheck` with the repo's `staticcheck.conf`. canonical-go and go-commoner share `checks = ["all", "-ST1006", "-ST1003"]`: the receiver-name lint is off so `this` is allowed, and the initialism lint is off. Avatar has no config yet, so run staticcheck there with the same file rather than its defaults.
-- 4-space indentation, LF line endings and a final newline; `gofmt` keeps Go files on tabs. canonical-entities, canonical-go and go-commoner carry an identical `.editorconfig`; copy it into a new repo rather than writing a new one. Avatar has none yet.
+- 4-space indentation, LF line endings and a final newline; `gofmt` keeps Go files on tabs. canonical-model, canonical-go and go-commoner carry an identical `.editorconfig`; copy it into a new repo rather than writing a new one. Avatar has none yet.
 - A `Justfile` at the repo root is the single entry point for builds, tests and lint. Run `just` with no arguments to list the recipes. If a repo has one, use it instead of remembering `go` commands.
 - Sibling checkouts, not published versions: avatar's `go.mod` has `replace` directives pointing `canonical-go` and `go-commoner` at `../../`. A build that needs them checked out beside it is expected to fail without them.
 

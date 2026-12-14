@@ -1,6 +1,6 @@
 # Person subtree closure (worked example)
 
-Rebuilt in one session from `../canonical-entities/docs/person/`. Use as the
+Rebuilt in one session from `../canonical-model/docs/person/`. Use as the
 seed for the next subtree rebuild.
 
 ## Dependency order actually used

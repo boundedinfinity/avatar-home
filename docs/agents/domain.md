@@ -6,15 +6,15 @@ How the engineering skills consume this project's domain documentation.
 
 This repo holds no `GLOSSARY.md`. The domain model lives in the repos it points at, in one chain:
 
-- **Vocabulary and models** — `~/Projects/canonical-entities/GLOSSARY.md` and `docs/<concept>/<name>.md`. This is the source of truth. A term used in an issue, a spec or a ticket should match it.
+- **Vocabulary and models** — `~/Projects/canonical-model/GLOSSARY.md` and `docs/<concept>/<name>.md`. This is the source of truth. A term used in an issue, a spec or a ticket should match it.
 - **Go implementation decisions** — `~/Projects/canonical-go/docs/adr/0001`–`0007` and its `AGENTS.md`.
 - **Program-level specs** — `~/Projects/avatar/design/specs/`.
 
-Read the glossary of `canonical-entities` before naming a domain concept in anything you write here. If the concept isn't in it, either you're inventing language the project doesn't use, or there's a real gap in the model: note it for `/domain-modeling` rather than coining a term.
+Read the glossary of `canonical-model` before naming a domain concept in anything you write here. If the concept isn't in it, either you're inventing language the project doesn't use, or there's a real gap in the model: note it for `/domain-modeling` rather than coining a term.
 
 ## This repo's ADRs are management decisions
 
-`docs/adr/` here records how the work is managed: where skills live, how the commit rule is enforced, where issues go, what this repo holds. Read them before changing any of that. They are never about the data model — a decision about canonical-go's code is an ADR in `canonical-go`, and a decision about a model's shape is a document in `canonical-entities`.
+`docs/adr/` here records how the work is managed: where skills live, how the commit rule is enforced, where issues go, what this repo holds. Read them before changing any of that. They are never about the data model — a decision about canonical-go's code is an ADR in `canonical-go`, and a decision about a model's shape is a document in `canonical-model`.
 
 ## Flag ADR conflicts
 

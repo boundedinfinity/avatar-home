@@ -7,10 +7,10 @@ Issues and specs for this repo live as GitHub issues on `boundedinfinity/avatar-
 This is the Home Repo, so its tracker holds only work that has no obvious home of its own:
 
 - research tasks and reading that spans repos
-- overall planning: a feature that crosses canonical-entities, canonical-go and avatar
+- overall planning: a feature that crosses canonical-model, canonical-go and avatar
 - decisions that shape the system rather than one repo
 
-Anything that is about one repo goes in that repo's own tracker: `boundedinfinity/canonical-entity`, `boundedinfinity/canonical-go`, `boundedinfinity/avatar`, `boundedinfinity/go-commoner`. Don't file a single-repo issue here.
+Anything that is about one repo goes in that repo's own tracker: `boundedinfinity/canonical-model`, `boundedinfinity/canonical-go`, `boundedinfinity/avatar`, `boundedinfinity/go-commoner`. Don't file a single-repo issue here.
 
 ## Conventions
 

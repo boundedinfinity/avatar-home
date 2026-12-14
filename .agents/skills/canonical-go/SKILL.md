@@ -5,7 +5,7 @@ description: Use when changing canonical-go's repository or database.
 
 # Canonical Go
 
-The Go implementation of the canonical model in `~/Projects/canonical-go`: `lang/go/canonical/<concept>/` model packages (the pre-migration tree had them directly under `lang/go/`; paths without `canonical/` are stale), `lang/go/database/` (dialect SQL and schema), `lang/go/database/dbtest/` (the test harness), `lang/go/repository/` (the client-facing persistence layer), `docs/adr/` (0001–0004) and `GLOSSARY.md`. The markdown models live in `~/Projects/canonical-entities`; the code embeds the specifications' JSON and never links back to the docs repo.
+The Go implementation of the canonical model in `~/Projects/canonical-go`: `lang/go/canonical/<concept>/` model packages (the pre-migration tree had them directly under `lang/go/`; paths without `canonical/` are stale), `lang/go/database/` (dialect SQL and schema), `lang/go/database/dbtest/` (the test harness), `lang/go/repository/` (the client-facing persistence layer), `docs/adr/` (0001–0004) and `GLOSSARY.md`. The markdown models live in `~/Projects/canonical-model`; the code embeds the specifications' JSON and never links back to the docs repo.
 
 ## Repository API (ADR 0004)
 
@@ -29,4 +29,4 @@ The Go implementation of the canonical model in `~/Projects/canonical-go`: `lang
 - Tests: `database/dbtest.Repository(t, dialect)` opens a fresh database with the tables; `dbtest.Dialects(t)` fans a suite over the dialects.
 - Verify with `gofmt -l lang/go`, `go vet ./lang/go/repository/...`, `go test ./lang/go/repository/...`; `go build ./lang/go/...` covers the implementation packages.
 - The tree is often uncommitted and shared with concurrent sessions: check `git status --short` before and after, use absolute paths, and never stage or commit unless asked.
-- Both `canonical-entities` and `canonical-go` carry an `AGENTS.md` (plus a legacy copy in `canonical-go-old-idiomatic`). When asked to change "the agents file" for a named term, grep `~/Projects` first — the file containing it is often the sibling repo, not the one you are in. Search with `grep -rIl <term> ~/Projects --exclude-dir=.git --exclude-dir=node_modules`.
+- Both `canonical-model` and `canonical-go` carry an `AGENTS.md` (plus a legacy copy in `canonical-go-old-idiomatic`). When asked to change "the agents file" for a named term, grep `~/Projects` first — the file containing it is often the sibling repo, not the one you are in. Search with `grep -rIl <term> ~/Projects --exclude-dir=.git --exclude-dir=node_modules`.

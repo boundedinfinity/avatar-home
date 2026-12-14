@@ -1,7 +1,7 @@
 # Measurement/time migration cases
 
 Decisions taken while moving `canonical-go/domain-model/measurement/time/*.md` into
-`canonical-entities/docs/measurement/time/`. Each source was deleted after the new doc
+`canonical-model/docs/measurement/time/`. Each source was deleted after the new doc
 was approved, as an unstaged deletion in `canonical-go`.
 
 | Source | Result | Type | Decisions |
