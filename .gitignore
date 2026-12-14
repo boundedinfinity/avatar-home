@@ -1,0 +1,7 @@
+# Scratch space for a session. Per docs/adr/0005, scratch belongs outside this
+# repo; this rule is a safety net, so an agent's working files never land in a commit.
+.hermes/tmp/
+
+# Editor and OS noise
+.DS_Store
+*.swp
